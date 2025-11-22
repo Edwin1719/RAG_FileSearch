@@ -3,8 +3,6 @@ https://www.youtube.com/watch?v=jZkTDcYSerY
 Búsqueda de archivos API Gemini e implementación de RAG
 Es una herramienta de búsqueda de archivos de la API Gemini, que permite un servicio gratuito de Generación Aumentada por Recuperación (RAG), permitiendo a los usuarios subir documentos a un almacén vectorial para respuestas de IA semánticamente fundamentadas. La documentación para desarrolladores, originalmente en español, ofrece orientación técnica sobre cómo crear y gestionar Almacenes de Búsqueda de Archivos, subir archivos, configurar fragmentos, aplicar filtros de metadatos y acceder a citas, con ejemplos de código en Python, JavaScript y REST. Complementando esto, una transcripción de YouTube muestra una demostración en directo del sistema File Search RAG, ilustrando cómo responde eficazmente a preguntas basadas en PDFs subidos—incluso aquellos que contradicen el conocimiento preentrenado del modelo—y enfatiza que RAG es superior a las búsquedas web generales de LLM para lograr resultados fiables y precisos en campos científicos especializados.
 
-hazme un informe más detallado de la información en español.
-
 Búsqueda de Archivos (File Search) en la API de Gemini: Informe Detallado
 La herramienta Búsqueda de archivos (File Search) en la API de Gemini es una capacidad fundamental que habilita la generación mejorada por recuperación ("RAG"). Esta función está diseñada para importar, dividir en fragmentos (chunking), e indexar los datos del usuario, lo que permite la recuperación rápida de información pertinente basada en la instrucción proporcionada. Esta información recuperada se suministra como contexto al modelo, lo que resulta en respuestas más precisas y pertinentes.
 Funcionamiento y Tecnología
