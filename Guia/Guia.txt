@@ -1,0 +1,54 @@
+https://www.youtube.com/watch?v=jZkTDcYSerY
+
+Búsqueda de archivos API Gemini e implementación de RAG
+Es una herramienta de búsqueda de archivos de la API Gemini, que permite un servicio gratuito de Generación Aumentada por Recuperación (RAG), permitiendo a los usuarios subir documentos a un almacén vectorial para respuestas de IA semánticamente fundamentadas. La documentación para desarrolladores, originalmente en español, ofrece orientación técnica sobre cómo crear y gestionar Almacenes de Búsqueda de Archivos, subir archivos, configurar fragmentos, aplicar filtros de metadatos y acceder a citas, con ejemplos de código en Python, JavaScript y REST. Complementando esto, una transcripción de YouTube muestra una demostración en directo del sistema File Search RAG, ilustrando cómo responde eficazmente a preguntas basadas en PDFs subidos—incluso aquellos que contradicen el conocimiento preentrenado del modelo—y enfatiza que RAG es superior a las búsquedas web generales de LLM para lograr resultados fiables y precisos en campos científicos especializados.
+
+hazme un informe más detallado de la información en español.
+
+Búsqueda de Archivos (File Search) en la API de Gemini: Informe Detallado
+La herramienta Búsqueda de archivos (File Search) en la API de Gemini es una capacidad fundamental que habilita la generación mejorada por recuperación ("RAG"). Esta función está diseñada para importar, dividir en fragmentos (chunking), e indexar los datos del usuario, lo que permite la recuperación rápida de información pertinente basada en la instrucción proporcionada. Esta información recuperada se suministra como contexto al modelo, lo que resulta en respuestas más precisas y pertinentes.
+Funcionamiento y Tecnología
+La Búsqueda de archivos opera mediante una técnica conocida como búsqueda semántica. A diferencia de la búsqueda tradicional que se basa en palabras clave, la búsqueda semántica es capaz de comprender el significado y el contexto de la consulta.
+El proceso se lleva a cabo de la siguiente manera:
+1. Creación de Embeddings: Cuando un archivo es importado a un almacén de File Search, el texto se convierte en representaciones numéricas llamadas embeddings. Estos embeddings capturan el significado semántico del texto y se almacenan en una base de datos especializada de File Search.
+2. Indexación: Los embeddings se indexan para facilitar la recuperación.
+3. Consulta: Cuando un usuario realiza una búsqueda, esta consulta también se convierte en un embedding. El sistema busca los fragmentos de documentos más similares y pertinentes dentro del almacén de búsqueda de archivos.
+Este proceso permite que Google construya un almacén de vectores completo y un nuevo espacio matemático para el usuario en segundo plano.
+Uso y Administración de Almacenes de Búsqueda de Archivos
+Un almacén de File Search (File Search Store) es el contenedor persistente donde se guardan los embeddings de los documentos, y en el que opera la búsqueda semántica. Los datos importados a este almacén se almacenan de forma indefinida hasta que el usuario decida borrarlos manualmente. Se pueden crear múltiples tiendas para organizar los documentos.
+La API de  permite crear, enumerar, obtener y borrar estos almacenesFileSearchStore.
+Métodos de Subida e Importación de Archivos
+Existen dos métodos principales para incorporar archivos a un almacén de File Search:
+1. Subida directa (uploadToFileSearchStore): Permite subir un archivo existente directamente al almacén de File Search. Este proceso sube e importa el archivo simultáneamente, creando un objeto  temporal (una referencia al documento sin procesar) que se borra después de 48 horasFile.
+2. Subida e Importación por separado: Primero, se sube el archivo usando la API de Files, y luego se usa  para importarlo al almacén de File SearchimportFile.
+Configuración de Fragmentación (Chunking)
+Al importar un archivo, este se divide automáticamente en fragmentos. Si se requiere un control más preciso sobre la estrategia de fragmentación, se puede especificar un  para definir la cantidad máxima de tokens por fragmento () y la cantidad máxima de tokens superpuestos (chunking_configmax_tokens_per_chunkmax_overlap_tokens).
+Metadatos y Filtrado
+Es posible añadir metadatos personalizados (pares clave-valor, como  o ) a los archivosauthoryear. Estos metadatos son útiles para filtrar la búsqueda, lo que permite buscar solo dentro de un subconjunto específico de documentos en el almacén de File Search.
+Consulta y Citas
+Para activar la funcionalidad de Búsqueda de Archivos, el almacén se pasa como una herramienta al método generateContent. El modelo busca semánticamente en el almacén especificado para encontrar información pertinente que fundamente su respuesta.
+La respuesta del modelo puede incluir citas que identifican las partes de los documentos subidos que se utilizaron para generar la respuesta, lo que ayuda a la verificación de datos (verificación de datos). Se puede acceder a la información de las citas a través del atributo  de la respuestagrounding_metadata.
+Compatibilidad
+Los modelos de Gemini que admiten la Búsqueda de archivos son gemini-2.5-pro y gemini-2.5-flash.
+La Búsqueda de archivos es compatible con una amplia variedad de formatos de archivo, incluyendo formatos de aplicación (como PDF, DOCX, XLSX, JSON, y SQL) y formatos de texto (como HTML, Markdown, y varios tipos de código fuente como Python, JavaScript, y C).
+Límites de Frecuencia y Precios
+La API de File Search tiene límites específicos para garantizar la estabilidad del servicio:
+• Límite de tamaño por documento: 100 MB.
+• Límite de tamaño total del almacén por proyecto: Varía según el nivel del usuario, desde 1 GB para el nivel Gratis hasta 1 TB para el Nivel 3.
+• Recomendación: Se sugiere limitar el tamaño de cada almacén de File Search a menos de 20 GB para asegurar latencias de recuperación óptimas.
+• Nota sobre el tamaño: El límite de tamaño del almacén se calcula en el backend e incluye el tamaño de la entrada más los embeddings generados, siendo este valor típicamente unas 3 veces el tamaño de los datos de entrada.
+En cuanto a los precios:
+• El almacenamiento no tiene costo.
+• Los embeddings generados en el momento de la indexación (la primera vez que se procesa el archivo) se cobran a una tarifa de USD 0.15 por 1 millón de tokens.
+• Los embeddings de tiempo de consulta no tienen costo, y los tokens de documentos recuperados se cobran como tokens de contexto normales.
+RAG como Servicio y su Impacto en la Ciencia
+El servicio de Búsqueda de Archivos se presenta como un sistema RAG gratuito (free RAG) proporcionado y alojado por Google, donde el almacenamiento y la generación de embeddings al momento del crecimiento son gratuitos.
+Esta implementación de RAG es crucial, especialmente en dominios especializados:
+• Superioridad del RAG en Investigación Científica: Los sistemas RAG dedicados, como el que se puede construir con la Búsqueda de Archivos o el producto Notebook LM de Google, han demostrado superar a los LLMs generales que tienen acceso a la web (como Chat GPT con acceso a Internet) en la gestión de conocimiento de alta calidad para dominios científicos especializados.
+• La Importancia del Grounding: La investigación indica que el fundamentación (grounding) es primordial para obtener resultados fiables y precisos en dominios científicos. Los LLMs que obtienen información de la web abierta a menudo regresan con fuentes sesgadas, desactualizadas o no científicas (como publicaciones en Reddit o Facebook), lo que hace que la investigación sería sea poco confiable.
+• Necesidad de Base de Conocimiento Creada: Para el trabajo científico profundo, se requiere una base de conocimiento verificada y validada por expertos. La Búsqueda de Archivos permite a los desarrolladores utilizar su propio conocimiento creado (por ejemplo, 10, 100 o 1.000 artículos de fuentes confiables) para construir un sistema RAG fundamentado.
+El uso de la Búsqueda de Archivos le permite integrar el conocimiento externo específico, incluso si este contradice el conocimiento paramétrico o la memoria preexistente del LLM.
+
+--------------------------------------------------------------------------------
+Metáfora para comprender el proceso:
+Piense en la Búsqueda de Archivos como si estuviera construyendo una biblioteca personal altamente organizada y especializada (el almacén de File Search). Cuando "sube" un archivo, un catalogador experto (el proceso de embedding e indexación) toma el texto y lo convierte en tarjetas de catálogo que no solo contienen palabras clave, sino que capturan el significado de cada pasaje. Cuando le hace una pregunta al modelo Gemini, este no busca en toda su vasta memoria (conocimiento paramétrico), sino que va a su biblioteca personal con una consulta de "significado" (otro embedding). La biblioteca le entrega las tarjetas de catálogo (fragmentos pertinentes) que son directamente relevantes a su pregunta, asegurando que la respuesta de Gemini esté fundamentada en sus fuentes específicas, como si un investigador siempre citara sus notas de investigación para verificar sus afirmaciones.

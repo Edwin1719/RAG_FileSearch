@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+.env/
+
+# IDEs
+.vscode/
+.idea/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Streamlit specific (temporary files)
+# Assuming temporary directories are created within the project or in system temp,
+# if they were created directly in the project root, they would need specific ignore patterns.
+# Given the use of tempfile.mkdtemp(), these are generally outside the project dir.
+
+# Sensitive information
+.env
